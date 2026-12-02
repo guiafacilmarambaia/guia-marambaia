@@ -1,84 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Environmental Issues - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .menu-retratil { margin-bottom: 12px; border: 1px solid var(--cinza-claro); border-radius: 8px; overflow: hidden; background: #ffffff; }
-        .menu-check { display: none; }
-        .menu-botao { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; font-weight: 600; font-size: 0.92rem; cursor: pointer; border-left: 5px solid var(--verde-guajara); }
-        .menu-seta { transition: transform 0.2s; font-size: 0.75rem; color: #6c757d; }
-        .menu-conteudo { max-height: 0; overflow: hidden; background: #ffffff; }
-        .menu-check:checked ~ .menu-conteudo { max-height: 2500px; padding: 10px 15px; border-top: 1px solid var(--cinza-claro); }
-        .menu-check:checked ~ .menu-botao .menu-seta { transform: rotate(90deg); }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 12px; margin: 8px 0; font-size: 0.85rem; }
-        .place-name { font-size: 0.95rem; font-weight: bold; color: var(--verde-guajara); margin-bottom: 4px; display: block; }
-        .place-info { margin: 3px 0; color: #495057; line-height: 1.4; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environmental Issues - Marambaia Easy Guide</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--verde);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item h4{font-size:.88rem;color:var(--verde);margin-bottom:4px}
+.item p{font-size:.79rem;color:#444;line-height:1.45;margin-bottom:6px}
+.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index-en.html" class="back-btn">⬅️</a>
-                <h1>Environmental Issues</h1>
-            </div>
-            <a href="ambiental.html" class="lang-btn">Portuguese 🇧🇷</a>
-        </header>
-        <main>
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-1" class="menu-check">
-                <label for="env-1" class="menu-botao"><span>🧹 Urban Cleaning</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Regular Waste Collection Schedule</span>
-                        <p class="place-info">Information about the days and shifts of domestic waste management trucks across the main avenues and housing complexes of Marambaia.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-2" class="menu-check">
-                <label for="env-2" class="menu-botao"><span>🌳 Tree Coverage</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Green Areas and Microclimate</span>
-                        <p class="place-info">Monitoring and protection of trees in Dom Alberto Ramos and Tancredo Neves squares, which are essential for the microclimate of our territory.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-3" class="menu-check">
-                <label for="env-3" class="menu-botao"><span>👮 Security</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Marambaia Urban Police Station</a>
-                        <p class="place-info">📍 Public integrated care facility, neighborhood reporting desk, and preventive security patrols across local lanes.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-4" class="menu-check">
-                <label for="env-4" class="menu-botao"><span>♻️ Selective Waste Collection</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Voluntary Delivery Green Points (PEVs)</span>
-                        <p class="place-info">Guidelines for correct sorting and disposal of recyclable materials (plastics, glass, paper) supporting local recycling cooperatives.</p>
-                    </div>
-                </div>
-            </div>
-        </main>
-        <nav><a href="index-en.html" class="nav-item-single">🏠 Home</a></nav>
-    </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel-en">Tuesday, Nov. 24, 2026</span><a href="ambiental.html" class="lang">Português 🇧🇷</a></div>
+<div class="h-body"><a href="index-en.html" class="back">⬅</a>
+<div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Environmental Issues</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
+
+<details><summary><span>🧹 Urban Cleaning</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Regular Waste Collection Schedule</h4><p>Information on days and shifts for household garbage collection trucks along Marambaia's main avenues and housing complexes.</p></div>
+</div></details>
+
+<details><summary><span>🌳 Urban Tree Coverage</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Neighborhood Green Canopy</h4><p>Monitoring and preservation of trees in Dom Alberto Ramos and Tancredo Neves squares, essential for our local microclimate.</p></div>
+</div></details>
+
+<details><summary><span>👮 Public Safety</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Marambaia Urban Police Precinct (Seccional)</h4><p>📍 Integrated public service, community incident reports, and preventive street patrolling.</p><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div>
+</div></details>
+
+<details><summary><span>♻️ Selective Waste Collection</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Voluntary Drop-Off Points (PEVs)</h4><p>Guidelines for properly sorting recyclable materials (plastics, glass, and paper) to support local recycling cooperatives.</p></div>
+</div></details>
+
+</main>
+</div>
+<script>
+function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};document.getElementById('rel-en').innerText=d.toLocaleDateString('en-US',o)}
+setInterval(hora,1000);hora();
+</script>
 </body>
 </html>

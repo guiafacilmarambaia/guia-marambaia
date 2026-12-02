@@ -1,47 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tipos de Transportes - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 14px; margin: 10px 0; font-size: 0.85rem; }
-        .place-name { font-size: 1rem; font-weight: bold; color: var(--verde-guajara); margin-bottom: 6px; }
-        .place-info { margin: 4px 0; color: #495057; line-height: 1.4; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipos de Transportes - Guia Fácil Marambaia</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item{border-bottom:1px dashed #e2e8f0;padding-bottom:10px;margin-bottom:10px}
+.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.item h4{font-size:.9rem;color:var(--verde);margin-bottom:4px}
+.item p{font-size:.8rem;color:#444;line-height:1.45;margin-bottom:7px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;text-align:center;padding:9px 10px;border-radius:6px;font-size:.8rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn-99{background:#FFC107;color:#111}
+.btn-uber{background:#111;color:#fff}
+.btn-indrive{background:#A3E635;color:#111}
+.btn-map{background:#0d6efd;color:#fff}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index.html" class="back-btn">⬅️</a>
-                <h1>Tipos de Transportes</h1>
-            </div>
-            <a href="transporte-en.html" class="lang-btn">English 🇺🇸</a>
-        </header>
-        <main>
-            <div class="place-card">
-                <div class="place-name">🚌 Linha Marambaia - Ver-o-Peso</div>
-                <p class="place-info"><strong>Itinerário Principal:</strong> Corredor central estrutural via Av. Rodolfo Chermont, Av. Almirante Barroso e Av. Governador José Malcher até a área portuária histórica.</p>
-            </div>
-            <div class="place-card">
-                <div class="place-name">🚌 Linha Marambaia - Tupinambá</div>
-                <p class="place-info"><strong>Itinerário Principal:</strong> Trajeto interno circular e comunitário, atendendo passagens residenciais e eixos secundários interconjuntos.</p>
-            </div>
-        </main>
-        <nav><a href="index.html" class="nav-item-single">🏠 Início</a></nav>
-    </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel">Terça, 24 de nov. de 2026</span><a href="transporte-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-body"><a href="index.html" class="back">⬅</a>
+<div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Tipos de Transportes</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
+
+<details><summary><span>📱 Aplicativos de Mobilidade (99, Uber, inDrive)</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Chamar Carro ou Moto por Aplicativo</h4><p>Toque nos botões abaixo para abrir o aplicativo instalado no seu celular e solicitar sua corrida na Marambaia:</p>
+<div class="btns">
+<a href="https://99app.com" target="_blank" rel="noreferrer" class="btn btn-99">🚖 Abrir App 99</a>
+<a href="https://uber.com" target="_blank" rel="noreferrer" class="btn btn-uber">🚘 Abrir Uber</a>
+<a href="https://indrive.com" target="_blank" rel="noreferrer" class="btn btn-indrive">🚗 Abrir inDrive</a>
+</div></div>
+</div></details>
+
+<details><summary><span>🚌 Linhas de Ônibus Urbanos & BRT</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Corredor Av. Tavares Bastos / Rodolfo Chermont</h4><p>Linhas diretas para Presidente Vargas, Ver-o-Peso, São Brás, UFPA, Castanheira e Mosqueiro (ex: Marambaia - Pres. Vargas, Médici - Pres. Vargas, Marex - Arsenal).</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Paradas no Mapa</a></div></div>
+<div class="item"><h4>Corredor Expresso Augusto Montenegro (BRT)</h4><p>Acesso rápido às estações do BRT Belém na divisa do bairro, integrando Marambaia ao Entroncamento, São Brás e Icoaraci.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Estação BRT no Mapa</a></div></div>
+</div></details>
+
+<details><summary><span>🛵 Mototáxi & Pontos de Táxi</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Pontos de Mototáxi Regulamentados</h4><p>Concentrados nas entradas dos conjuntos Médici I e II, Gleba I, II e III, Feira da Marambaia e cruzamentos da Av. Dalva com Tavares Bastos.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Ponto Principal</a></div></div>
+</div></details>
+
+</main>
+</div>
+<script>
+function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};let t=d.toLocaleDateString('pt-BR',o);document.getElementById('rel').innerText=t.charAt(0).toUpperCase()+t.slice(1)}
+setInterval(hora,1000);hora();
+</script>
 </body>
 </html>
+
+
+
+

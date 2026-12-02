@@ -1,181 +1,63 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia Fácil Marambaia</title>
-    <style>
-        :root {
-            --verde-guajara: #1E5631;
-            --amarelo-manga: #FFC107;
-            --fundo-offwhite: #F8F9FA;
-            --texto-escuro: #212529;
-            --cinza-claro: #E9ECEF;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        
-        .app-container {
-            width: 100%;
-            max-width: 450px;
-            min-height: 100vh;
-            background-color: #ffffff;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            padding-bottom: 60px;
-        }
-
-        header {
-            background-color: var(--verde-guajara);
-            color: white;
-            padding: 12px 20px;
-            text-align: center;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-        }
-        .header-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 5px; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 2px; }
-        header p { font-size: 0.85rem; opacity: 0.9; }
-
-        .logo-container { text-align: center; padding: 8px 0; display: flex; justify-content: center; font-size: 0.8rem; font-weight: bold; color: #6c757d; line-height: 1.2; }
-
-        main { padding: 0 20px 20px 20px; flex-grow: 1; overflow-y: auto; }
-        .section-title { font-size: 1rem; margin-bottom: 10px; color: var(--verde-guajara); font-weight: 600; border-bottom: 2px solid var(--amarelo-manga); padding-bottom: 2px; }
-        
-        .categories-grid { display: flex; flex-direction: column; gap: 8px; }
-        .category-link { text-decoration: none; color: inherit; display: block; }
-        
-        .category-card { 
-            background-color: #ffffff; 
-            border: 1px solid var(--cinza-claro);
-            border-left: 5px solid var(--amarelo-manga); 
-            padding: 12px 16px; 
-            border-radius: 8px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between;
-            cursor: pointer; 
-        }
-        .category-card.destaque-azul { border-left-color: #007bff; background-color: #e2f0fe; }
-        
-        .card-main-info { display: flex; align-items: center; }
-        .category-icon { font-size: 1.3rem; margin-right: 12px; }
-        .category-info h3 { font-size: 0.9rem; font-weight: 600; color: var(--texto-escuro); }
-        .category-seta { color: #6c757d; font-size: 0.75rem; }
-        
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 10px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-btn { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Fácil Marambaia - Milton Santos</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--azul-claro:#e8f3ff;--azul-borda:#c2e0ff;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 16px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h-titles{flex-grow:1;text-align:center;padding-left:10px}
+.h-titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:.98rem;font-weight:700;color:var(--amarelo);margin-bottom:2px;letter-spacing:.5px}
+.h-titles p{font-size:.78rem;opacity:.95}
+.brasao{width:68px;height:68px;border-radius:50%;background:#f1f8f3;border:2px solid var(--amarelo);padding:4px;object-fit:contain;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.logo-wrap{display:flex;justify-content:center;align-items:center;padding:12px 0 8px}
+.logo-box{width:88px;height:88px;display:flex;align-items:center;justify-content:center}
+.logo-box img{width:100%;height:100%;object-fit:contain}
+.sec-title{padding:2px 0 6px;font-size:.95rem;font-weight:700;color:var(--verde);border-bottom:2px solid var(--manga);margin:0 18px 10px}
+main{padding:0 18px 15px;flex-grow:1;display:flex;flex-direction:column;gap:8px}
+.menu-btn{background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:12px 15px;border-radius:9px;text-decoration:none;color:var(--texto);font-weight:700;font-size:.91rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+.menu-btn.azul{background:var(--azul-claro);border-color:var(--azul-borda);border-left:5px solid var(--manga)}
+.menu-btn span{display:flex;align-items:center;gap:10px}
+.seta{font-size:1.1rem;font-weight:700;color:#212529}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-top">
-                <span id="relogio-pt" style="font-weight: 500;">Carregando...</span>
-                <a href="index-en.html" class="lang-btn">English 🇺🇸</a>
-            </div>
-            <h1>Guia Fácil Marambaia</h1>
-            <p>Tudo do nosso bairro em um só lugar</p>
-        </header>
-        
-        <div class="logo-container"><div>Logo Guia Fácil<br>Marambaia</div></div>
-        
-        <main>
-            <h2 class="section-title">Menu do Aplicativo</h2>
-            <div class="categories-grid">
-                <a href="historico.html" class="category-link">
-                    <div class="category-card destaque-azul">
-                        <div class="card-main-info"><span class="category-icon">📖</span><div class="category-info"><h3>Histórico do Bairro da Marambaia</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="saude.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🏥</span><div class="category-info"><h3>Serviços de Saúde</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="educacao.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🎓</span><div class="category-info"><h3>Serviços Educacionais</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                
-                <!-- NOVO BOTÃO INTEGRADO EM PORTUGUÊS LOGO ABAIXO DE SERVIÇOS EDUCACIONAIS -->
-                <a href="eventos.html" class="category-link">
-                    <div class="category-card destaque-azul">
-                        <div class="card-main-info"><span class="category-icon">📅</span><div class="category-info"><h3>Eventos Educacionais</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-
-                <a href="lazer.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🌳</span><div class="category-info"><h3>Cultura & Lazer</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="gourmet2.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🍔</span><div class="category-info"><h3>Espaço Gourmet</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="transporte.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🚌</span><div class="category-info"><h3>Tipos de Transportes</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="religioso.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">住宅</span><div class="category-info"><h3>Religiosidades</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="comercio.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🛍️</span><div class="category-info"><h3>Feiras e Comércios</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="populacao.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">📊</span><div class="category-info"><h3>Estatísticas Populacionais do Bairro</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="ambiental.html" class="category-link">
-                    <div class="category-card">
-                        <div class="card-main-info"><span class="category-icon">🌱</span><div class="category-info"><h3>Questões Ambientais</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-                <a href="sobre.html" class="category-link">
-                    <div class="category-card destaque-azul">
-                        <div class="card-main-info"><span class="category-icon">📋</span><div class="category-info"><h3>Sobre o Projeto</h3></div></div>
-                        <span class="category-seta">▶</span>
-                    </div>
-                </a>
-            </div>
-        </main>
-        
-        <nav><a href="index.html" class="nav-item-btn">🏠 Início</a></nav>
-    </div>
-
-    <script>
-        function clockPt() {
-            const date = new Date();
-            const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-            let str = date.toLocaleDateString('pt-BR', options);
-            document.getElementById('relogio-pt').innerText = str.charAt(0).toUpperCase() + str.slice(1);
-        }
-        setInterval(clockPt, 1000); 
-        clockPt();
-    </script>
+<div class="app">
+<header>
+<div class="top"><span id="rel">Terça, 24 de nov. de 2026</span><a href="index-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-main">
+<div class="h-titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p></div>
+<img src="logo-hilda.png" alt="Brasão Escola Hilda Vieira" class="brasao">
+</div>
+</header>
+<div class="logo-wrap"><div class="logo-box"><img src="logo-marambaia.png" alt="Logo Guia Fácil Marambaia"></div></div>
+<div class="sec-title">Menu do Aplicativo</div>
+<main>
+<a href="historico.html" class="menu-btn azul"><span>📖 Histórico do Bairro da Marambaia</span><span class="seta">➔</span></a>
+<a href="saude.html" class="menu-btn"><span>🏥 Serviços de Saúde</span><span class="seta">➔</span></a>
+<a href="educacao.html" class="menu-btn"><span>🎓 Serviços Educacionais</span><span class="seta">➔</span></a>
+<a href="eventos.html" class="menu-btn azul"><span>📅 Eventos Educacionais</span><span class="seta">➔</span></a>
+<a href="lazer.html" class="menu-btn"><span>🌳 Cultura & Lazer</span><span class="seta">➔</span></a>
+<a href="gourmet2.html" class="menu-btn"><span>🍔 Espaço Gourmet</span><span class="seta">➔</span></a>
+<a href="transporte.html" class="menu-btn"><span>🚌 Tipos de Transportes</span><span class="seta">➔</span></a>
+<a href="religioso.html" class="menu-btn"><span>⛪ Religiosidades</span><span class="seta">➔</span></a>
+<a href="comercio.html" class="menu-btn"><span>🛍️ Feiras e Comércios</span><span class="seta">➔</span></a>
+<a href="estatisticas.html" class="menu-btn"><span>📊 Estatísticas Populacionais do Bairro</span><span class="seta">➔</span></a>
+<a href="ambiental.html" class="menu-btn"><span>🌱 Questões Ambientais</span><span class="seta">➔</span></a>
+<a href="sobre.html" class="menu-btn azul"><span>📋 Sobre o Projeto</span><span class="seta">➔</span></a>
+</main>
+</div>
+<script>
+function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};let t=d.toLocaleDateString('pt-BR',o);document.getElementById('rel').innerText=t.charAt(0).toUpperCase()+t.slice(1)}
+setInterval(hora,1000);hora();
+</script>
 </body>
 </html>

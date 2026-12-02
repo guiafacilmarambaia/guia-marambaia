@@ -1,94 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educational Services - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .menu-retratil { margin-bottom: 12px; border: 1px solid var(--cinza-claro); border-radius: 8px; overflow: hidden; background: #ffffff; }
-        .menu-check { display: none; }
-        .menu-botao { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; font-weight: 600; font-size: 0.92rem; cursor: pointer; border-left: 5px solid var(--verde-guajara); }
-        .menu-seta { transition: transform 0.2s; font-size: 0.75rem; color: #6c757d; }
-        .menu-conteudo { max-height: 0; overflow: hidden; background: #ffffff; }
-        .menu-check:checked ~ .menu-conteudo { max-height: 3000px; padding: 10px 15px; border-top: 1px solid var(--cinza-claro); }
-        .menu-check:checked ~ .menu-botao .menu-seta { transform: rotate(90deg); }
-        .submenu-titulo { font-size: 0.85rem; font-weight: bold; color: var(--verde-guajara); margin: 12px 0 6px 0; border-left: 3px solid var(--amarelo-manga); padding-left: 6px; text-transform: uppercase; }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 12px; margin: 8px 0; font-size: 0.85rem; }
-        .place-name { font-size: 0.95rem; font-weight: bold; color: #0066cc; text-decoration: underline; margin-bottom: 4px; display: block; }
-        .place-info { margin: 3px 0; color: #495057; }
-        .place-highlight { font-size: 0.8rem; font-style: italic; color: #6c757d; background: #fff3cd; padding: 6px; border-radius: 4px; margin-top: 4px; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education - Marambaia Easy Guide</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item{border-bottom:1px dashed #e2e8f0;padding-bottom:10px;margin-bottom:10px}
+.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.item h4{font-size:.88rem;color:#d84315;margin-bottom:3px}
+.item p{font-size:.78rem;color:#444;line-height:1.4;margin-bottom:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-tel{background:#edf7ed;color:#1E5631;border:1px solid #c3e6cb;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index-en.html" class="back-btn">⬅️</a>
-                <h1>Educational Services</h1>
-            </div>
-            <a href="educacao.html" class="lang-btn">Portuguese 🇧🇷</a>
-        </header>
-        <main>
-            
-            <!-- BUTTON 1: STATE SCHOOLS -->
-            <div class="menu-retratil">
-                <input type="checkbox" id="m-estaduais" class="menu-check">
-                <label for="m-estaduais" class="menu-botao"><span>🎓 State Schools</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="submenu-titulo">Regular Education</div>
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Dr. Paulino de Brito State School</a>
-                        <p class="place-info">📍 <strong>Address:</strong> Rodolfo Chermont Ave, s/n - Marambaia</p>
-                    </div>
-                </div>
-            </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel-en">Tuesday, Nov. 24, 2026</span><a href="educacao.html" class="lang">Português 🇧🇷</a></div>
+<div class="h-body"><a href="index-en.html" class="back">⬅</a>
+<div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Education</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
 
-            <!-- BUTTON 2: MUNICIPAL SCHOOLS -->
-            <div class="menu-retratil">
-                <input type="checkbox" id="m-municipais" class="menu-check">
-                <label for="m-municipais" class="menu-botao"><span>🏢 Municipal Schools</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Republica de Portugal Municipal School</a>
-                        <p class="place-info">📍 <strong>Address:</strong> Anchieta St, 359 - Marambaia</p>
-                    </div>
-                </div>
-            </div>
+<details open><summary><span>🏫 State Public Schools (SEDUC)</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>1. EEEF Professora Hilda Vieira 👑</h4><p>📍 Full-Time (Middle School) & Evening Adult Ed (EJA) • Conj. Médici II, Av. Santarém, s/n.</p><div class="btns"><a href="tel:09132318288" class="btn-tel">📞 +55 (91) 3231-8288</a><a href="https://www.google.com/maps/search/?api=1&query=EEEF+Professora+Hilda+Vieira+Conjunto+Medici+II+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>2. EETEPA / EEEMP Prof. Francisco da Silva Nunes</h4><p>📍 Av. Médici II, 155 (Conj. Médici II), ZIP 66620-120.</p><div class="btns"><a href="tel:09132311387" class="btn-tel">📞 +55 (91) 3231-1387</a><a href="tel:09132385154" class="btn-tel">📞 +55 (91) 3238-5154</a><a href="https://www.google.com/maps/search/?api=1&query=EETEPA+Professor+Francisco+da+Silva+Nunes+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>3. EEEFM Prof. Temístocles de Araújo</h4><p>📍 Conj. Gleba I, Rua WE-2, 111, ZIP 66615-380.</p><div class="btns"><a href="tel:09132311772" class="btn-tel">📞 +55 (91) 3231-1772</a><a href="https://www.google.com/maps/search/?api=1&query=EEEFM+Prof+Temistocles+de+Araujo+Gleba+I+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>4. EEEF Profª Leonor Nogueira</h4><p>📍 R. Cabral - Marambaia, ZIP 66623-290.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=EEEF+Professora+Leonor+Nogueira+Rua+Cabral+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>5. EEEFM Duque de Caxias</h4><p>📍 Rua Raul Soares / R. da Marinha, s/n, ZIP 66623-220.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=EEEFM+Duque+de+Caxias+Rua+da+Marinha+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
 
-            <!-- BUTTON 3: PRIVATE SCHOOLS & UNIVERSITIES (CORRIGIDO: UNIVERSIDADES ADICIONADAS NO INGLÊS!) -->
-            <div class="menu-retratil">
-                <input type="checkbox" id="m-privadas" class="menu-check">
-                <label for="m-privadas" class="menu-botao"><span>🏫 Private Schools & Universities</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="submenu-titulo">Private Colleges</div>
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Sophos Marambaia College</a>
-                        <p class="place-info">📍 <strong>Address:</strong> Tavares Bastos Ave, 1410</p>
-                    </div>
+<details><summary><span>🏫 Municipal Public Schools (SEMEC)</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>1. E.M. Palmira Lins de Carvalho</h4><p>📍 Conj. Euclides Figueiredo, Rua F, ZIP 66615-100.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=Escola+Municipal+Palmira+Lins+de+Carvalho+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>2. EMEI Prof. Aurora Guimarães Vieira</h4><p>📍 Canal Água Cristal, 10, ZIP 66620-000.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=EMEI+Prof+Aurora+Guimaraes+Vieira+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>3. E.M. República de Portugal</h4><p>📍 Rua Antônio, 355, ZIP 66615-030 • escolarpublical@gmail.com</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=Escola+Municipal+Republica+de+Portugal+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
 
-                    <div class="submenu-titulo">Universities and Higher Education</div>
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Marambaia Higher Education Center</a>
-                        <p class="place-info">📍 <strong>Address:</strong> Augusto Montenegro Highway, Km 1 - Belém - PA</p>
-                        <p class="place-highlight">🎓 Distance and semi-presential Undergraduate and Postgraduate courses available.</p>
-                    </div>
-                </div>
-            </div>
+<details><summary><span>🎓 Private Schools & Higher Education</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>1. Escola Adventista da Marambaia</h4><p>📍 Av. Dalva, 16, ZIP 66615-850.</p><div class="btns"><a href="tel:091982279468" class="btn-tel">📞 +55 (91) 98227-9468</a><a href="tel:09132386500" class="btn-tel">📞 +55 (91) 3238-6500</a><a href="https://www.google.com/maps/search/?api=1&query=Escola+Adventista+da+Marambaia+Avenida+Dalva+16+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>2. Colégio Adventista da Marambaia</h4><p>📍 Passagem José de Alencar, 45, ZIP 66615-420.</p><div class="btns"><a href="tel:09132386532" class="btn-tel">📞 +55 (91) 3238-6532</a><a href="https://www.google.com/maps/search/?api=1&query=Colegio+Adventista+da+Marambaia+Passagem+Jose+de+Alencar+45+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>3. Centro de Educação Interativa</h4><p>📍 Av. Dalva, 797 (annex 809), ZIP 66615-850.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=Centro+de+Educacao+Interativa+Avenida+Dalva+797+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>4. Escola Madre Celeste — Marambaia</h4><p>📍 Marambaia Neighborhood, Belém - PA.</p><div class="btns"><a href="tel:09132435276" class="btn-tel">📞 +55 (91) 3243-5276</a><a href="https://www.google.com/maps/search/?api=1&query=Escola+Madre+Celeste+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>5. Faculdade Cosmopolita (Higher Education)</h4><p>📍 On-Campus (Undergrad & Grad) • Health, Management, Engineering & Tech • Av. Tavares Bastos, 1313 - Marambaia.</p><div class="btns"><a href="tel:09132319228" class="btn-tel">📞 +55 (91) 3231-9228</a><a href="https://www.google.com/maps/search/?api=1&query=Faculdade+Cosmopolita+Avenida+Tavares+Bastos+1313+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>6. Estácio Polo Marambaia EAD</h4><p>📍 University (Distance Learning Hub) • Av. Rodolfo Chermont, 404 - Marambaia.</p><div class="btns"><a href="tel:09132319228" class="btn-tel">📞 +55 (91) 3231-9228</a><a href="https://www.google.com/maps/search/?api=1&query=Estacio+Polo+Marambaia+Avenida+Rodolfo+Chermont+404+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
 
-        </main>
-        <nav><a href="index-en.html" class="nav-item-single">🏠 Home</a></nav>
-    </div>
-</body>
-</html>
+<details><summary><span>🗣️ Language Schools</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>1. Cavillia Idiomas - Tavares Bastos</h4><p>📍 On-site & online classes (opens 8am) • Av. Tavares Bastos, 1684 - Marambaia.</p><div class="btns"><a href="tel:09132319800" class="btn-tel">📞 +55 (91) 3231-9800</a><a href="https://www.google.com/maps/search/?api=1&query=Cavillia+Idiomas+Avenida+Tavares+Bastos+1684+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>2. CNA Escola de Idiomas - Rua da Mata, 853 - </h4><p>📍 On-site & online classes (opens 8am) • Rua da Mata , 853 - Marambaia.</p><div class="btns"><a href="https://whatsapp.com" target="_blank" rel="noreferrer" class="btn-zap">💬 (91) 32417101</a><a href="https://www.google.com/maps/dir//CNA+Bel%C3%A9m+-+Marambaia,+R.+da+Mata,+853+-+Marambaia,+Bel%C3%A9m+-+PA,+66615-420" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
+
+</main>
+</div>
+<script>

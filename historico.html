@@ -1,48 +1,118 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Histórico da Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 16px; margin: 10px 0; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .place-name { font-size: 1.05rem; font-weight: bold; color: var(--verde-guajara); margin-bottom: 6px; }
-        .credit-title { font-weight: bold; margin-top: 12px; border-top: 1px dashed #dee2e6; padding-top: 8px; color: #495057; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Histórico do Bairro - Guia Fácil Marambaia</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:12px}
+summary.sec{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:14px 16px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.95rem;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:14px;margin-top:6px}
+.desc h4{font-size:.92rem;color:var(--verde);margin:12px 0 5px}
+.desc h4:first-child{margin-top:0}
+.desc p{font-size:.81rem;color:#333;line-height:1.5;margin-bottom:8px;text-align:justify}
+.mapa-box{margin:10px 0 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
+.mapa-box img{width:100%;height:auto;border-radius:6px;display:block;cursor:zoom-in}
+.legenda{font-size:.75rem !important;color:#475569 !important;margin-top:6px !important;margin-bottom:0 !important;text-align:left !important}
+.btn-mapa{display:block;width:100%;text-align:center;margin-top:8px;padding:10px;background:#0d6efd;color:#fff;font-weight:700;font-size:.82rem;border-radius:6px;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:.76rem}
+th{background:var(--verde);color:#fff;padding:7px;text-align:left}
+td{border:1px solid #ddd;padding:7px;line-height:1.35;vertical-align:top}
+tr:nth-child(even){background:#f8f9fa}
+.citacao{background:#edf7ed;border-left:4px solid var(--verde);padding:10px;border-radius:6px;margin-top:10px;font-size:.79rem;color:#1b4332;line-height:1.45}
+.modal-zoom{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.96);z-index:99999;flex-direction:column}
+.zoom-bar{display:flex;justify-content:flex-end;padding:12px 16px;background:#111}
+.zoom-bar button{background:#c62828;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer}
+.zoom-area{flex-grow:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px}
+.zoom-area img{max-width:96%;max-height:85vh;border-radius:6px;transition:transform .15s ease-out;transform-origin:center;cursor:zoom-in}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index.html" class="back-btn">⬅️</a>
-                <h1>Histórico do Bairro</h1>
-            </div>
-            <a href="historico-en.html" class="lang-btn">English 🇺🇸</a>
-        </header>
-        <main>
-            <div class="place-card">
-                <div class="place-name">Origem e Ocupação Urbana</div>
-                <p>Nascido a partir de antigos eixos e traçados ferroviários vizinhos a glebas de uso militar, o bairro expandiu-se expressivamente nas últimas décadas. A consolidação urbana deu-se com a abertura e pavimentação de grandes corridors comerciais e sociais, como a Av. Rodolfo Chermont, Av. Tavares Bastos e a icônica Rua da Marinha.</p>
-                <p class="credit-title">Idealizadores Científicos & Pedagógicos:</p>
-                <p>👨‍🏫 <strong>Prof. Odeny Cleidson da Silva Lima</strong><br><em>Professor de Inglês</em></p>
-                <p style="margin-top: 4px;">👨‍🏫 <strong>Prof. Waldinei do Carmo de Souza</strong><br><em>Professor de Geografia</em></p>
-                <p class="credit-title">Corpo Administrativo:</p>
-                <p>👤 <strong>Osvalcy Claudio Lima</strong><br><em>Administrador & Editor Geral</em></p>
-            </div>
-        </main>
-        <nav><a href="index.html" class="nav-item-single">🏠 Início</a></nav>
-    </div>
-</body>
-</html>
+<div class="app">
+<header>
+<div class="top"><span id="rel">Quarta, 25 de nov. de 2026</span><a href="historico-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-body"><a href="index.html" class="back">⬅</a>
+<div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Histórico do Bairro da Marambaia</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
+<details><summary class="sec"><span>📖 História Completa da Marambaia</span><span>▼</span></summary><div class="desc">
+<h4>1. Como era a região antes da ocupação urbana?</h4>
+<p>Antes de se transformar em uma grande região residencial, a área da Marambaia apresentava características rurais e naturais, com extensas áreas verdes, árvores frutíferas, igarapés, caminhos de terra e pequenas propriedades, cortada pela antiga Estrada de Ferro de Bragança.</p>
+<div class="mapa-box"><img src="mapa-1950.jpg" alt="Carta Topográfica c. 1950" onclick="abrirFoto(this.src)"><p class="legenda"><strong>Carta Topográfica (c. 1950):</strong> Estrada de Ferro de Bragança, Parada Marambaia e Bacia do Una.</p></div>
+
+<h4>2. O início da ocupação — décadas de 1950 e 1960</h4>
+<p>A partir da década de 1950, famílias que buscavam moradia em Belém construíram casas, abriram ruas e se organizaram para reivindicar água encanada, energia elétrica, transporte público e escolas, formando a identidade comunitária do bairro.</p>
+
+<h4>3. O crescimento do bairro — décadas de 1970 e 1980</h4>
+<p>Nas décadas de 1970 e 1980, a Marambaia cresceu rapidamente com a implantação dos conjuntos planejados (Médici I e II e Nova Marambaia / COHAB - Glebas I, II e III) e a abertura das avenidas Tavares Bastos, Rodolfo Chermont e Dalva.</p>
+<div class="mapa-box"><img src="mapa-1970.jpg" alt="Planta 1968-1975" onclick="abrirFoto(this.src)"><p class="legenda"><strong>Planta Urbanística (1968–1975):</strong> Implantação dos conjuntos Médici I/II e COHAB.</p></div>
+
+<h4>4. A Marambaia nos dias atuais</h4>
+<p>Atualmente, a Marambaia é um bairro dinâmico e estruturado, com conjuntos habitacionais, centros comerciais, praças, feiras livres, UPAs e escolas tradicionais como a E.E.E.F.M. Profª Hilda Vieira.</p>
+<div class="mapa-box"><img src="mapa-atual.jpg" alt="Mapa Atual" onclick="abrirFoto(this.src)"><p class="legenda"><strong>Mapa Atual:</strong> Delimitação oficial do bairro e principais eixos viários.</p>
+<a href="https://www.google.com/maps/search/?api=1&query=" target="_blank" rel="noreferrer" class="btn-mapa">🗺️ Abrir no Google Maps</a></div>
+
+<h4>5. Por que conhecer a história do bairro?</h4>
+<p>Conhecer a história da Marambaia ajuda a compreender como o espaço urbano foi construído pela luta dos moradores, fortalecendo o sentimento de pertencimento.</p>
+
+<h4>📅 Linha do Tempo da Ocupação</h4>
+<table>
+<tr><th>Período</th><th>Principais acontecimentos</th></tr>
+<tr><td><strong>Antes de 1950</strong></td><td>Presença rural, mata nativa, igarapés e Estrada de Ferro de Bragança.</td></tr>
+<tr><td><strong>Décadas 1950–60</strong></td><td>Chegada das primeiras famílias e luta por infraestrutura básica.</td></tr>
+<tr><td><strong>Décadas 1970–80</strong></td><td>Implantação dos conjuntos Médici I/II e COHAB e abertura de avenidas.</td></tr>
+<tr><td><strong>Anos 1990–2000</strong></td><td>Consolidação de escolas, feiras, praças e linhas de ônibus.</td></tr>
+<tr><td><strong>Atualmente</strong></td><td>Um dos bairros mais populosos e estruturados de Belém.</td></tr>
+</table>
+
+<div class="citacao"><strong>MILTON SANTOS:</strong> O espaço urbano é resultado da ação humana ao longo do tempo, construído pelas relações sociais, pela cultura e pela luta diária dos moradores.<br><br><em>"Conhecer o lugar onde vivemos é também compreender a nossa identidade."</em></div>
+</div></details>
+
+<details><summary class="sec"><span>👻 Lendas e Causos da Marambaia</span><span>▼</span></summary><div class="desc">
+<p>Assim como todo bairro tradicional de Belém, a Marambaia guarda histórias populares passadas de geração em geração:</p>
+<h4>1. O trem fantasma dos antigos trilhos</h4>
+<p>Antes da abertura das grandes avenidas, a região era atravessada pelos trilhos da Estrada de Ferro de Bragança. Moradores antigos contavam que, nas madrugadas silenciosas, ainda era possível ouvir o apito distante e as rodas de ferro deslizando sobre os trilhos invisíveis.</p>
+<h4>2. As visagens dos antigos igarapés e pontes</h4>
+<p>Nos tempos em que a Marambaia era cortada por igarapés cercados de mata e pontes de madeira, diziam os antigos que luzes misteriosas (o "fogo-fátuo") flutuavam sobre as águas escuras nas noites de chuva.</p>
+<h4>3. A Mulher de Branco nas madrugadas das feiras</h4>
+<p>Feirantes e trabalhadores que saíam antes do amanhecer para montar barracas na Feira da Marambaia ou na Tavares Bastos relatavam avistar uma figura vestida de branco caminhando silenciosamente e desaparecendo ao raiar do dia.</p>
+<h4>4. O guarda-noturno do Conjunto Médici e as lendas do futebol</h4>
+<p>Nos campos de pelada dos conjuntos Médici e COHAB, antigos jogadores juravam que, em noites de lua cheia, ouviam o apito de um juiz invisível e gritos de torcida vindos dos campos vazios, lembrando as grandes finais comunitárias.</p>
+</div></details>
+</main>
+</div>
+
+<div id="modalZoom" class="modal-zoom" onclick="fecharFoto()">
+<div class="zoom-bar"><button type="button" onclick="fecharFoto()">✕ Fechar</button></div>
+<div class="zoom-area" id="zoomArea" onclick="event.stopPropagation()"><img id="zoomImg" src="" alt="Mapa" onclick="alternarZoom()"></div>
+</div>
+
+<script>
+var zImg=document.getElementById('zoomImg'),escala=1.6;
+function abrirFoto(src){
+  escala=1.6;
+  zImg.src=src;
+  zImg.style.transform='scale('+escala+')';
+  document.getElementById('modalZoom').style.display='flex';
+}
+function fecharFoto(){

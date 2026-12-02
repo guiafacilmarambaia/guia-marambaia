@@ -1,43 +1,74 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cultura & Lazer - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 14px; margin: 10px 0; font-size: 0.85rem; }
-        .place-name { font-size: 1rem; font-weight: bold; color: #0066cc; text-decoration: underline; margin-bottom: 4px; display: block; }
-        .place-info { margin: 4px 0; color: #495057; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultura & Lazer - Guia Fácil Marambaia</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item{border-bottom:1px dashed #e2e8f0;padding-bottom:11px;margin-bottom:11px}
+.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.item h4{font-size:.88rem;color:#d84315;margin-bottom:3px}
+.item p{font-size:.78rem;color:#444;line-height:1.42;margin-bottom:6px}
+.btns{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.74rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index.html" class="back-btn">⬅️</a>
-                <h1>Cultura & Lazer</h1>
-            </div>
-            <a href="lazer-en.html" class="lang-btn">English 🇺🇸</a>
-        </header>
-        <main>
-            <div class="place-card">
-                <a href="https://google.com" target="_blank" class="place-name">Praça Dom Alberto Ramos</a>
-                <p class="place-info">📍 Av. Rodolfo Chermont, S/N - Marambaia</p>
-            </div>
-        </main>
-        <nav><a href="index.html" class="nav-item-single">🏠 Início</a></nav>
-    </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel"></span><a href="lazer-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-body"><a href="index.html" class="back">⬅</a>
+<div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Cultura & Lazer</div></div>
+</div>
+</header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var meses=['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+  document.getElementById('rel').innerText=dias[d.getDay()]+', '+pad(d.getDate())+' de '+meses[d.getMonth()]+' de '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+hora();setInterval(hora,1000);
+</script>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
+
+<details><summary><span>🌳 Praças e Áreas de Convivência</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Praça Dorothy Stang</h4><p>📍 Espaço comunitário com quadras esportivas, academia ao ar livre e área para caminhadas • Conjunto Médici II - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+<div class="item"><h4>Praça do Conjunto Médici</h4><p>📍 Ponto tradicional de encontro das famílias e feirinhas culturais nos fins de semana • Conjunto Médici - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+</div></details>
+
+<details><summary><span>⚽ Esporte e Recreação</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Arenas de Futebol Society</h4><p>📍 Campos iluminados na região da Rua da Mata e Rodolfo Chermont para partidas noturnas • Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+</div></details>
+
+<details><summary><span>🎭 Manifestações Culturais</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Quadra Junina e Grupos Folclóricos</h4><p>📍 Tradição de pássaros juninos, quadrilhas e festas populares que animam o bairro em junho e julho • Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+</div></details>
+
+</main>
+</div>
 </body>
 </html>

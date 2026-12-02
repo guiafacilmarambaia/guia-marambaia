@@ -1,67 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Health Services - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; --whatsapp-green: #25D366; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        main { padding: 20px; flex-grow: 1; }
-        .menu-retratil { margin-bottom: 12px; border: 1px solid var(--cinza-claro); border-radius: 8px; overflow: hidden; background: #ffffff; }
-        .menu-check { display: none; }
-        .menu-botao { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; font-weight: 600; font-size: 0.92rem; cursor: pointer; border-left: 5px solid var(--verde-guajara); }
-        .menu-seta { transition: transform 0.2s; font-size: 0.75rem; color: #6c757d; }
-        .menu-conteudo { max-height: 0; overflow: hidden; background: #ffffff; }
-        .menu-check:checked ~ .menu-conteudo { max-height: 2500px; padding: 10px 15px; border-top: 1px solid var(--cinza-claro); }
-        .menu-check:checked ~ .menu-botao .menu-seta { transform: rotate(90deg); }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 12px; margin: 8px 0; font-size: 0.85rem; }
-        .place-name { font-size: 0.95rem; font-weight: bold; color: #0066cc; text-decoration: underline; margin-bottom: 4px; display: block; }
-        .place-info { margin: 3px 0; color: #495057; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Services - Marambaia Easy Guide</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item{border-bottom:1px dashed #e2e8f0;padding-bottom:10px;margin-bottom:10px}
+.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.item h4{font-size:.88rem;color:#d84315;margin-bottom:3px}
+.item p{font-size:.78rem;color:#444;line-height:1.4;margin-bottom:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-tel{background:#edf7ed;color:#1E5631;border:1px solid #c3e6cb;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index-en.html" class="back-btn">⬅️</a>
-                <h1>Health Services</h1>
-            </div>
-            <!-- Permite retornar para o português na mesma tela -->
-            <a href="saude.html" class="lang-btn">Portuguese 🇧🇷</a>
-        </header>
-        <main>
-            <div class="menu-retratil">
-                <input type="checkbox" id="s-publico" class="menu-check">
-                <label for="s-publico" class="menu-botao"><span>🏥 Public Health Care</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">UPA 24h - Marambaia</a>
-                        <p class="place-info">📍 <strong>Address:</strong> R. Maravalho Belo, s/n - Marambaia</p>
-                    </div>
-                </div>
-            </div>
-            <div class="menu-retratil">
-                <input type="checkbox" id="s-privado" class="menu-check">
-                <label for="s-privado" class="menu-botao"><span>🏢 Private Health Care</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Marambaia Integrated Medical Clinics</span>
-                        <p class="place-info">📍 <strong>Address:</strong> Av. Tavares Bastos, 750</p>
-                    </div>
-                </div>
-            </div>
-        </main>
-        <nav><a href="index-en.html" class="nav-item-single">🏠 Home</a></nav>
-    </div>
-</body>
-</html>
+<div class="app">
+<header>
+<div class="top"><span id="rel-en">Tuesday, Nov. 24, 2026</span><a href="saude.html" class="lang">Português 🇧🇷</a></div>
+<div class="h-body"><a href="index-en.html" class="back">⬅</a>
+<div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Health Services</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
+
+<details open><summary><span>🏥 Rede Pública (SUS)</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>UPA 24h - Marambaia</h4><p>📍 R. Maravalho Belo, s/n - Marambaia, CEP 66623-240 • Urgência 24h.</p><div class="btns"><a href="tel:192" class="btn-tel">📞 SAMU 192</a><a href="https://www.google.com/maps/search/?api=1&query=UPA+24h+Marambaia+Rua+Maravalho+Belo+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+<div class="item"><h4>UBS Marambaia</h4><p>📍 Rod. Augusto Montenegro - Marambaia, CEP 66645-001 • Atenção Básica.</p><div class="btns"><a href="tel:09132310035" class="btn-tel">📞 (91) 3231-0035</a><a href="https://www.google.com/maps/search/?api=1&query=UBS+Marambaia+Rodovia+Augusto+Montenegro+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+<div class="item"><h4>UMS Tavares Bastos</h4><p>📍 Av. Rodolfo Chermont, 170 - CEP 66615-170 • Seg a Sex (8h–17h). Necessário RG, CPF, comprovante de residência e cartão do SUS.</p><div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=UMS+Tavares+Bastos+Avenida+Rodolfo+Chermont+170+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div></div>
+</div></details>
+
+
+<details><summary><span>🩺 Medical Clinics & Labs</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Rede Meu Médico - Marambaia</h4><p>📍 Passagem Samaritana, 119 - Marambaia.</p><div class="btns"><a href="tel:091983967804" class="btn-tel">📞 +55 (91) 98396-7804</a><a href="https://www.google.com/maps/search/?api=1&query=Rede+Meu+Medico+Passagem+Samaritana+119+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>Amaral Costa Marambaia</h4><p>📍 R. Benfica, 4 - Marambaia.</p><div class="btns"><a href="tel:09140055023" class="btn-tel">📞 +55 (91) 4005-5023</a><a href="https://www.google.com/maps/search/?api=1&query=Amaral+Costa+Rua+Benfica+4+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>Clínica Amar Saúde - Belém</h4><p>📍 Av. Tavares Bastos, 88 - Souza / Marambaia.</p><div class="btns"><a href="tel:09140429955" class="btn-tel">📞 +55 (91) 4042-9955</a><a href="https://www.google.com/maps/search/?api=1&query=Clinica+Amar+Saude+Avenida+Tavares+Bastos+88+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>Clinel Clínica Médica</h4><p>📍 R. Benfica, 4 - Marambaia.</p><div class="btns"><a href="tel:09121212600" class="btn-tel">📞 +55 (91) 2121-2600</a><a href="https://www.google.com/maps/search/?api=1&query=Clinel+Clinica+Medica+Rua+Benfica+4+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>Laboratório Ruth Brazão (Tavares Bastos)</h4><p>📍 Av. Tavares Bastos, 1282 - Marambaia.</p><div class="btns"><a href="tel:091984212268" class="btn-tel">📞 +55 (91) 98421-2268</a><a href="https://www.google.com/maps/search/?api=1&query=Laboratorio+Ruth+Brazao+Avenida+Tavares+Bastos+1282+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
+
+<details><summary><span>🐾 Animal Health & Pet Shops</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>1. Mil Patinhas Pet Shop</h4><p>📍 Pet Shop (opens 8am) • R. da Mata, 32A - Marambaia.</p><div class="btns"><a href="tel:091988962119" class="btn-tel">📞 +55 (91) 98896-2119</a><a href="https://www.google.com/maps/search/?api=1&query=Mil+Patinhas+Pet+Shop+Rua+da+Mata+32A+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>2. Heypet - Veterinary Clinic (24h)</h4><p>📍 Veterinary Hospital • Rua da Marinha, Av. Médici II, 56 - Marambaia.</p><div class="btns"><a href="tel:091986080330" class="btn-tel">📞 +55 (91) 98608-0330</a><a href="https://www.google.com/maps/search/?api=1&query=Heypet+Clinica+Veterinaria+Rua+da+Marinha+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>3. LALVET Veterinary Center (24h)</h4><p>📍 24h Vet Care • Av. Júlio César, 3318 - Marambaia.</p><div class="btns"><a href="tel:091984074580" class="btn-tel">📞 +55 (91) 98407-4580</a><a href="https://www.google.com/maps/search/?api=1&query=LALVET+Centro+Veterinario+Avenida+Julio+Cesar+3318+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>4. Mundo de Pet's Veterinary Clinic</h4><p>📍 Vet Emergency (opens 8am) • Av. Rodolfo Chermont, 1258 - Marambaia.</p><div class="btns"><a href="tel:091985772457" class="btn-tel">📞 +55 (91) 98577-2457</a><a href="https://www.google.com/maps/search/?api=1&query=Clinica+Veterinaria+Mundo+de+Pets+Avenida+Rodolfo+Chermont+1258+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>5. Chic Dog Veterinary Clinic</h4><p>📍 Over 25 years (opens 7:30am) • Av. Rodolfo Chermont, Passagem São José, 01.</p><div class="btns"><a href="tel:091981610303" class="btn-tel">📞 +55 (91) 98161-0303</a><a href="https://www.google.com/maps/search/?api=1&query=Clinica+Veterinaria+Chic+Dog+Avenida+Rodolfo+Chermont+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>6. SOS Animal Belém Pet Shop</h4><p>📍 Store, pickup & delivery (opens 8am) • Av. Rodolfo Chermont, 610 - Marambaia.</p><div class="btns"><a href="tel:09132638539" class="btn-tel">📞 +55 (91) 3263-8539</a><a href="https://www.google.com/maps/search/?api=1&query=SOS+Animal+Belem+Pet+Shop+Avenida+Rodolfo+Chermont+610+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>7. SOS Animal Belém Veterinary Clinic</h4><p>📍 Surgery & clinic (opens 8am) • R. Prainha, 210 - Marambaia.</p><div class="btns"><a href="tel:09132125952" class="btn-tel">📞 +55 (91) 3212-5952</a><a href="https://www.google.com/maps/search/?api=1&query=Clinica+Veterinaria+SOS+Animal+Belem+Rua+Prainha+210+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+</div></details>
+
+</main>
+</div>
+<script>

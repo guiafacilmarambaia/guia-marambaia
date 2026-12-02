@@ -1,94 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Questões Ambientais - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        
-        main { padding: 20px; flex-grow: 1; }
-        .menu-retratil { margin-bottom: 12px; border: 1px solid var(--cinza-claro); border-radius: 8px; overflow: hidden; background: #ffffff; }
-        .menu-check { display: none; }
-        .menu-botao { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; font-weight: 600; font-size: 0.92rem; cursor: pointer; border-left: 5px solid var(--verde-guajara); }
-        .menu-seta { transition: transform 0.2s; font-size: 0.75rem; color: #6c757d; }
-        .menu-conteudo { max-height: 0; overflow: hidden; background: #ffffff; }
-        .menu-check:checked ~ .menu-conteudo { max-height: 2500px; padding: 10px 15px; border-top: 1px solid var(--cinza-claro); }
-        .menu-check:checked ~ .menu-botao .menu-seta { transform: rotate(90deg); }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 12px; margin: 8px 0; font-size: 0.85rem; }
-        .place-name { font-size: 0.95rem; font-weight: bold; color: var(--verde-guajara); margin-bottom: 4px; display: block; }
-        .place-info { margin: 3px 0; color: #495057; line-height: 1.4; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questões Ambientais - Guia Fácil Marambaia</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--verde);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item h4{font-size:.88rem;color:var(--verde);margin-bottom:4px}
+.item p{font-size:.79rem;color:#444;line-height:1.45;margin-bottom:6px}
+.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index.html" class="back-btn">⬅️</a>
-                <h1>Questões Ambientais</h1>
-            </div>
-            <!-- Botão de tradução interligado com o inglês -->
-            <a href="ambiental-en.html" class="lang-btn">English 🇺🇸</a>
-        </header>
-        <main>
-            
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-1" class="menu-check">
-                <label for="env-1" class="menu-botao"><span>🧹 Limpeza Urbana</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Cronograma de Coleta Regular</span>
-                        <p class="place-info">Informações sobre os dias e turnos de passagem dos caminhões coletores de lixo doméstico nas principais avenidas e conjuntos da Marambaia.</p>
-                    </div>
-                </div>
-            </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel">Terça, 24 de nov. de 2026</span><a href="ambiental-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-body"><a href="index.html" class="back">⬅</a>
+<div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Questões Ambientais</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
 
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-2" class="menu-check">
-                <label for="env-2" class="menu-botao"><span>🌳 Arborização</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Cobertura Verde do Bairro</span>
-                        <p class="place-info">Acompanhamento e preservação das árvores das praças Dom Alberto Ramos e Tancredo Neves, essenciais para o microclima do nosso território.</p>
-                    </div>
-                </div>
-            </div>
+<details><summary><span>🧹 Limpeza Urbana</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Cronograma de Coleta Regular</h4><p>Informações sobre os dias e turnos de passagem dos caminhões coletores de lixo doméstico nas principais avenidas e conjuntos da Marambaia.</p></div>
+</div></details>
 
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-3" class="menu-check">
-                <label for="env-3" class="menu-botao"><span>👮 Segurança</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Seccional Urbana da Marambaia</a>
-                        <p class="place-info">📍 Atendimento integrado, registros comunitários e policiamento preventivo das passagens.</p>
-                    </div>
-                </div>
-            </div>
+<details><summary><span>🌳 Arborização</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Cobertura Verde do Bairro</h4><p>Acompanhamento e preservação das árvores das praças Dom Alberto Ramos e Tancredo Neves, essenciais para o microclima do nosso território.</p></div>
+</div></details>
 
-            <div class="menu-retratil">
-                <input type="checkbox" id="env-4" class="menu-check">
-                <label for="env-4" class="menu-botao"><span>♻️ Coleta Seletiva</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Pontos de Entrega Voluntária (PEVs)</span>
-                        <p class="place-info">Orientações de descarte correto de materiais recicláveis (plásticos, vidros e papéis) em benefício das cooperativas locais.</p>
-                    </div>
-                </div>
-            </div>
+<details><summary><span>👮 Segurança</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Seccional Urbana da Marambaia</h4><p>📍 Atendimento integrado, registros comunitários e policiamento preventivo das passagens.</p><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Como chegar</a></div>
+</div></details>
 
-        </main>
-        <nav><a href="index.html" class="nav-item-single">🏠 Início</a></nav>
-    </div>
+<details><summary><span>♻️ Coleta Seletiva</span><span>▼</span></summary><div class="desc">
+<div class="item"><h4>Pontos de Entrega Voluntária (PEVs)</h4><p>Orientações de descarte correto de materiais recicláveis (plásticos, vidros e papéis) em benefício das cooperativas locais.</p></div>
+</div></details>
+
+</main>
+</div>
+<script>
+function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};let t=d.toLocaleDateString('pt-BR',o);document.getElementById('rel').innerText=t.charAt(0).toUpperCase()+t.slice(1)}
+setInterval(hora,1000);hora();
+</script>
 </body>
 </html>

@@ -1,81 +1,117 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feiras e Comércios - Marambaia</title>
-    <style>
-        :root { --verde-guajara: #1E5631; --amarelo-manga: #FFC107; --fundo-offwhite: #F8F9FA; --texto-escuro: #212529; --cinza-claro: #E9ECEF; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--fundo-offwhite); color: var(--texto-escuro); display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; min-height: 100vh; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; padding-bottom: 75px; }
-        
-        header { background-color: var(--verde-guajara); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left-side { display: flex; align-items: center; gap: 15px; }
-        .back-btn { font-size: 1.2rem; text-decoration: none; color: white; }
-        header h1 { font-size: 1.2rem; font-weight: 600; }
-        .lang-btn { background: var(--amarelo-manga); border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; cursor: pointer; color: var(--texto-escuro); text-decoration: none; }
-        
-        main { padding: 20px; flex-grow: 1; }
-        .menu-retratil { margin-bottom: 12px; border: 1px solid var(--cinza-claro); border-radius: 8px; overflow: hidden; background: #ffffff; }
-        .menu-check { display: none; }
-        .menu-botao { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; font-weight: 600; font-size: 0.92rem; cursor: pointer; border-left: 5px solid var(--verde-guajara); }
-        .menu-seta { transition: transform 0.2s; font-size: 0.75rem; color: #6c757d; }
-        .menu-conteudo { max-height: 0; overflow: hidden; background: #ffffff; }
-        .menu-check:checked ~ .menu-conteudo { max-height: 2500px; padding: 10px 15px; border-top: 1px solid var(--cinza-claro); }
-        .menu-check:checked ~ .menu-botao .menu-seta { transform: rotate(90deg); }
-        .place-card { background: var(--fundo-offwhite); border: 1px solid var(--cinza-claro); border-radius: 8px; padding: 12px; margin: 8px 0; font-size: 0.85rem; }
-        .place-name { font-size: 0.95rem; font-weight: bold; color: #0066cc; text-decoration: underline; margin-bottom: 4px; display: block; }
-        .place-info { margin: 3px 0; color: #495057; }
-        nav { background-color: #ffffff; border-top: 1px solid var(--cinza-claro); padding: 12px 15px; display: flex; justify-content: center; position: absolute; bottom: 0; left: 0; width: 100%; z-index: 9999; }
-        .nav-item-single { text-align: center; font-size: 0.95rem; font-weight: bold; color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 40px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--verde-guajara); width: 100%; max-width: 200px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feiras e Comércios - Guia Fácil Marambaia</title>
+<style>
+:root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
+.app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
+header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
+.h-body{display:flex;align-items:center;gap:10px}
+.back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.titles{flex-grow:1;text-align:center;padding-right:34px}
+.titles h1{font-size:1.25rem;margin-bottom:2px}
+.sub{font-size:1rem;font-weight:700;color:var(--amarelo);margin-bottom:2px}
+.titles p{font-size:.8rem;opacity:.95}
+.cat{font-size:1.02rem;font-weight:700;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:4px}
+.logo{text-align:center;padding:10px 0}
+.logo img{width:55px;height:55px;object-fit:contain}
+main{padding:8px 18px 15px;flex-grow:1}
+details{margin-bottom:10px}
+summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700}
+summary::-webkit-details-marker{display:none}
+.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
+.item{border-bottom:1px dashed #e2e8f0;padding-bottom:10px;margin-bottom:10px}
+.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.item h4{font-size:.9rem;color:var(--verde);margin-bottom:4px}
+.item p{font-size:.8rem;color:#444;line-height:1.45;margin-bottom:6px}
+.end{font-size:.77rem;color:#1E5631;font-weight:600;margin-bottom:7px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;text-align:center;padding:8px 10px;border-radius:6px;font-size:.78rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn-map{background:#0d6efd;color:#fff}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="header-left-side">
-                <a href="index.html" class="back-btn">⬅️</a>
-                <h1>Feiras e Comércios</h1>
-            </div>
-            <!-- Botão de tradução interligado com o inglês -->
-            <a href="comercio-en.html" class="lang-btn">English 🇺🇸</a>
-        </header>
-        <main>
-            
-            <div class="menu-retratil">
-                <input type="checkbox" id="c-1" class="menu-check">
-                <label for="c-1" class="menu-botao"><span>🍎 Feiras Livres e Mercados</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Complexo da Feira da Marambaia (Médici)</a>
-                        <p class="place-info">📍 <strong>Endereço:</strong> Rua da Mata, 22 - Marambaia, Belém - PA</p>
-                        <p class="place-info">🛒 Setores ativos de hortifrúti, mercearia, peixaria e farinha regional.</p>
-                    </div>
-                    <div class="place-card">
-                        <a href="https://google.com" target="_blank" class="place-name">Supermercado Cidade</a>
-                        <p class="place-info">📍 <strong>Endereço:</strong> Av. Rodolfo Chermont, 2125 - Marambaia</p>
-                    </div>
-                </div>
-            </div>
+<div class="app">
+<header>
+<div class="top"><span id="rel">Terça, 24 de nov. de 2026</span><a href="comercio-en.html" class="lang">English 🇺🇸</a></div>
+<div class="h-body"><a href="index.html" class="back">⬅</a>
+<div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Feiras e Comércios</div></div>
+</div>
+</header>
+<div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
+<main>
 
-            <div class="menu-retratil">
-                <input type="checkbox" id="c-2" class="menu-check">
-                <label for="c-2" class="menu-botao"><span>🛍️ Lojas, Confecções e Materiais</span><span class="menu-seta">▶</span></label>
-                <div class="menu-conteudo">
-                    <div class="place-card">
-                        <span class="place-name">Lojas de Roupas, Calçados e Importados</span>
-                        <p class="place-info">📍 Eixo comercial forte concentrado ao longo da Avenida Rodolfo Chermont e Avenida Tavares Bastos.</p>
-                    </div>
-                    <div class="place-card">
-                        <span class="place-name">Lojas de Materiais de Construção</span>
-                        <p class="place-info">📍 Estabelecimentos e depósitos de utilidades para reformas distribuídos no interior do bairro.</p>
-                    </div>
-                </div>
-            </div>
+<details open><summary><span>🥬 Feiras Livres & Hortifrúti</span><span>▼</span></summary><div class="desc">
+<div class="item">
+<h4>Feira Livre da Marambaia</h4>
+<p>Principal feira livre do bairro com venda diária de frutas regionais, verduras, peixes frescos, camarão, farinha, carnes, açaí e temperos paraenses.</p>
+<div class="end">📍 Endereço: Av. Tavares Bastos (esquina com Rua da Marinha), Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+<div class="item">
+<h4>Feira da Av. Rodolfo Chermont (Trecho Marambaia)</h4>
+<p>Barracas tradicionais de hortifrúti, peixes, mariscos e produtos regionais atendendo os moradores do Conjunto Médici e adjacências.</p>
+<div class="end">📍 Endereço: Av. Rodolfo Chermont, próximo ao Conjunto Médici I, Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+</div></details>
 
-        </main>
-        <nav><a href="index.html" class="nav-item-single">🏠 Início</a></nav>
-    </div>
+<details><summary><span>🛒 Supermercados & Atacarejos</span><span>▼</span></summary><div class="desc">
+<div class="item">
+<h4>Mix Mateus Marambaia</h4>
+<p>Atacarejo e supermercado de grande porte com hortifrúti, açougue, padaria, eletrodomésticos e estacionamento amplo.</p>
+<div class="end">📍 Endereço: Rodovia Augusto Montenegro (próximo à Av. Tavares Bastos), Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+<div class="item">
+<h4>Supermercado Líder Tavares Bastos</h4>
+<p>Supermercado tradicional com variedade completa de gêneros alimentícios, padaria, farmácia e serviços.</p>
+<div class="end">📍 Endereço: Av. Tavares Bastos, nº 1150, Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+<div class="item">
+<h4>Supermercado Formosa Augusto Montenegro</h4>
+<p>Complexo comercial completo com supermercado, magazine, praça de alimentação e serviços bancários na divisa do bairro.</p>
+<div class="end">📍 Endereço: Rodovia Augusto Montenegro (Km 02), Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+</div></details>
+
+<details><summary><span>💊 Farmácias & Drogarias</span><span>▼</span></summary><div class="desc">
+<div class="item">
+<h4>Polo Farmacêutico da Av. Tavares Bastos</h4>
+<p>Unidades das redes Extrafarma, Pague Menos, Drogasil e Big Ben com atendimento diário, aferição de pressão e delivery.</p>
+<div class="end">📍 Endereço: Av. Tavares Bastos (entre Av. Pedro Álvares Cabral e Av. Dalva), Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Farmácias no Mapa</a></div>
+</div>
+</div></details>
+
+<details><summary><span>🏪 Centros Comerciais, Lojas & Bancos</span><span>▼</span></summary><div class="desc">
+<div class="item">
+<h4>Corredor Comercial da Av. Tavares Bastos</h4>
+<p>Lojas de confecções, calçados, materiais de construção, papelarias, salões de beleza, oficinas, casas lotéricas e correspondentes bancários.</p>
+<div class="end">📍 Endereço: Toda a extensão da Av. Tavares Bastos, Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+<div class="item">
+<h4>Comércio Local da Av. Dalva e Glebas I, II e III</h4>
+<p>Mercadinhos de bairro, açougues, panificadoras, lojas de variedades e serviços essenciais dentro dos conjuntos habitacionais.</p>
+<div class="end">📍 Endereço: Av. Dalva e Conjuntos Gleba I, II e III, Marambaia - Belém/PA.</div>
+<div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn btn-map">📍 Ver Rota no Mapa</a></div>
+</div>
+</div></details>
+
+</main>
+</div>
+<script>
+function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};let t=d.toLocaleDateString('pt-BR',o);document.getElementById('rel').innerText=t.charAt(0).toUpperCase()+t.slice(1)}
+setInterval(hora,1000);hora();
+</script>
 </body>
 </html>
