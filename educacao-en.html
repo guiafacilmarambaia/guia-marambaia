@@ -38,15 +38,25 @@ summary::-webkit-details-marker{display:none}
 <body>
 <div class="app">
 <header>
-<div class="top"><span id="rel-en">Tuesday, Nov. 24, 2026</span><a href="educacao.html" class="lang">Português 🇧🇷</a></div>
+<div class="top"><span id="rel-en"></span><a href="educacao.html" class="lang">Português 🇧🇷</a></div>
 <div class="h-body"><a href="index-en.html" class="back">⬅</a>
 <div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Education</div></div>
 </div>
 </header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var meses=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+  document.getElementById('rel-en').innerText=dias[d.getDay()]+', '+meses[d.getMonth()]+' '+pad(d.getDate())+', '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+hora();setInterval(hora,1000);
+</script>
 <div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
 <main>
 
-<details open><summary><span>🏫 State Public Schools (SEDUC)</span><span>▼</span></summary><div class="desc">
+<details><summary><span>🏫 State Public Schools (SEDUC)</span><span>▼</span></summary><div class="desc">
 <div class="item"><h4>1. EEEF Professora Hilda Vieira 👑</h4><p>📍 Full-Time (Middle School) & Evening Adult Ed (EJA) • Conj. Médici II, Av. Santarém, s/n.</p><div class="btns"><a href="tel:09132318288" class="btn-tel">📞 +55 (91) 3231-8288</a><a href="https://www.google.com/maps/search/?api=1&query=EEEF+Professora+Hilda+Vieira+Conjunto+Medici+II+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
 <div class="item"><h4>2. EETEPA / EEEMP Prof. Francisco da Silva Nunes</h4><p>📍 Av. Médici II, 155 (Conj. Médici II), ZIP 66620-120.</p><div class="btns"><a href="tel:09132311387" class="btn-tel">📞 +55 (91) 3231-1387</a><a href="tel:09132385154" class="btn-tel">📞 +55 (91) 3238-5154</a><a href="https://www.google.com/maps/search/?api=1&query=EETEPA+Professor+Francisco+da+Silva+Nunes+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
 <div class="item"><h4>3. EEEFM Prof. Temístocles de Araújo</h4><p>📍 Conj. Gleba I, Rua WE-2, 111, ZIP 66615-380.</p><div class="btns"><a href="tel:09132311772" class="btn-tel">📞 +55 (91) 3231-1772</a><a href="https://www.google.com/maps/search/?api=1&query=EEEFM+Prof+Temistocles+de+Araujo+Gleba+I+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
@@ -70,7 +80,7 @@ summary::-webkit-details-marker{display:none}
 </div></details>
 
 <details><summary><span>🗣️ Language Schools</span><span>▼</span></summary><div class="desc">
-<div class="item"><h4>1. Cavillia Idiomas - Tavares Bastos</h4><p>📍 On-site & online classes (opens 8am) • Av. Tavares Bastos, 1684 - Marambaia.</p><div class="btns"><a href="tel:09132319800" class="btn-tel">📞 +55 (91) 3231-9800</a><a href="https://www.google.com/maps/search/?api=1&query=Cavillia+Idiomas+Avenida+Tavares+Bastos+1684+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
+<div class="item"><h4>1. Castilla Idiomas - Tavares Bastos</h4><p>📍 On-site & online classes (opens 8am) • Av. Tavares Bastos, 1684 - Marambaia.</p><div class="btns"><a href="tel:09132319800" class="btn-tel">📞 +55 (91) 3231-9800</a><a href="https://www.google.com/maps/search/?api=1&query=Cavillia+Idiomas+Avenida+Tavares+Bastos+1684+Marambaia+Belem+PA" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
 <div class="item"><h4>2. CNA Escola de Idiomas - Rua da Mata, 853 - </h4><p>📍 On-site & online classes (opens 8am) • Rua da Mata , 853 - Marambaia.</p><div class="btns"><a href="https://whatsapp.com" target="_blank" rel="noreferrer" class="btn-zap">💬 (91) 32417101</a><a href="https://www.google.com/maps/dir//CNA+Bel%C3%A9m+-+Marambaia,+R.+da+Mata,+853+-+Marambaia,+Bel%C3%A9m+-+PA,+66615-420" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
 </div></details>
 

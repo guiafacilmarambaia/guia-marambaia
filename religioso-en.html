@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Religiosities - Marambaia Easy Guide</title>
 <style>
 :root{--verde:#1E5631;--amarelo:#FFC107;--manga:#FF9800;--fundo:#F8F9FA;--texto:#212529;--borda:#E9ECEF}
@@ -10,7 +10,7 @@
 body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
 .app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
 header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;margin-bottom:8px}
 .lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
 .h-body{display:flex;align-items:center;gap:10px}
 .back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
@@ -22,51 +22,208 @@ header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-l
 .logo{text-align:center;padding:10px 0}
 .logo img{width:55px;height:55px;object-fit:contain}
 main{padding:8px 18px 15px;flex-grow:1}
-details{margin-bottom:10px}
-summary{list-style:none;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--manga);padding:13px 15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.93rem;font-weight:700}
+details{margin-bottom:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+summary{list-style:none;padding:13px 15px;font-size:.92rem;font-weight:700;color:var(--texto);display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#f8fafc;border-left:5px solid var(--manga)}
 summary::-webkit-details-marker{display:none}
-.desc{background:#fdfdfd;border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:5px}
-.item{border-bottom:1px dashed #e2e8f0;padding-bottom:10px;margin-bottom:10px}
-.item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
-.item h4{font-size:.88rem;color:#d84315;margin-bottom:3px}
-.item p{font-size:.78rem;color:#444;line-height:1.4;margin-bottom:6px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn-map{background:#e7f1ff;color:#0056b3;border:1px solid #b6d4fe;padding:5px 10px;border-radius:5px;font-size:.75rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.lista{padding:10px 12px;background:#fff}
+.item{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--verde);border-radius:8px;padding:11px 12px;margin-bottom:10px}
+.item:last-child{margin-bottom:0}
+.item h4{font-size:.88rem;color:#c05621;margin-bottom:4px}
+.item p{font-size:.78rem;color:#333;line-height:1.45;margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.btn-zap,.btn-tel,.btn-map{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:6px;font-size:.75rem;font-weight:700;text-decoration:none}
+.btn-zap{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7}
+.btn-tel{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+.btn-map{background:#e1f5fe;color:#01579b;border:1px solid #81d4fa}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-<div class="top"><span id="rel-en">Tuesday, Nov. 24, 2026</span><a href="religioso.html" class="lang">Português 🇧🇷</a></div>
+<div class="top"><span id="rel-en"></span><a href="religioso.html" class="lang">Português 🇧🇷</a></div>
 <div class="h-body"><a href="index-en.html" class="back">⬅</a>
 <div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Religiosities</div></div>
 </div>
 </header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var meses=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+  document.getElementById('rel-en').innerText=dias[d.getDay()]+', '+meses[d.getMonth()]+' '+pad(d.getDate())+', '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+hora();setInterval(hora,1000);
+</script>
 <div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
 <main>
 
-<details open><summary><span>⛪ Catholic Churches & Parishes</span><span>▼</span></summary><div class="desc">
-<div class="item"><h4>1. São Jorge Parish (Paróquia São Jorge)</h4><p>📍 Main Catholic parish of the neighborhood and starting point of the traditional Círio da Marambaia • Dalva Ave. - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-<div class="item"><h4>2. Our Lady of Guadalupe Parish</h4><p>📍 Parish community offering daily Mass, catechesis, and social outreach • Médici II Complex / Rua da Marinha - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-<div class="item"><h4>3. Saint Rita of Cascia Community & Chapels</h4><p>📍 Neighborhood Catholic chapels serving local housing complexes • Glebas I, II, and III - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-</div></details>
+<details>
+<summary><span>⛪ Catholic Churches &amp; Parishes</span><span>▼</span></summary>
+<div class="lista">
 
-<details><summary><span>✝️ Evangelical Churches & Congregations</span><span>▼</span></summary><div class="desc">
-<div class="item"><h4>1. Assembly of God (Marambaia Congregations)</h4><p>📍 Traditional congregations across Médici, Gleba I, II, III, and Tavares Bastos Ave. • Tavares Bastos Ave. / Rodolfo Chermont Ave.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-<div class="item"><h4>2. Seventh-day Adventist Church</h4><p>📍 Central church adjacent to the Adventist School with services and community programs • Dalva Ave., 16 - Marambaia.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-<div class="item"><h4>3. Baptist, Foursquare & Presbyterian Churches</h4><p>📍 Various Protestant denominations offering worship services, youth groups, and charity work • Tavares Bastos Ave. & Rua da Marinha.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-</div></details>
-
-<details><summary><span>🕊️ Spiritism & Afro-Brazilian Traditions</span><span>▼</span></summary><div class="desc">
-<div class="item"><h4>1. Spiritist Centers & Charity Houses</h4><p>📍 Centers dedicated to Kardecist study, fraternal lectures, and food distribution • Tavares Bastos & Médici Complex area.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Directions</a></div></div>
-<div class="item"><h4>2. Umbanda & Candomblé Houses (Terreiros)</h4><p>📍 Traditional Afro-Brazilian religious houses preserving Afro-Amazonian heritage, chants, herbs, and religious diversity in the neighborhood.</p><div class="btns"><a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ View Area on Map</a></div></div>
-</div></details>
-
-</main>
+<div class="item">
+<h4>1. Risen Jesus Parish (Paróquia de Jesus Ressuscitado)</h4>
+<p>Parish community with weekly Masses and office support • Tv. Ourém, 53 - Marambaia, Belém - PA, ZIP 66620-430.</p>
+<p>🕒 Mass Schedule: Tue &amp; Thu (7 PM) • Sat (6 PM) • Sun (7 AM, 10 AM &amp; 6 PM)</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591982426804" class="btn-zap">💬 +55 (91) 98242-6804</a>
+<a href="tel:09132774643" class="btn-tel">📞 +55 (91) 3277-4643</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
 </div>
-<script>
-function hora(){const d=new Date(),o={weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'};document.getElementById('rel-en').innerText=d.toLocaleDateString('en-US',o)}
-setInterval(hora,1000);hora();
-</script>
-</body>
-</html>
+</div>
+
+<div class="item">
+<h4>2. Saint George Parish (Paróquia São Jorge)</h4>
+<p>Main Catholic mother church of the neighborhood and starting point of the traditional Círio da Marambaia • Av. Dalva, 455 - Marambaia, Belém - PA.</p>
+<div class="btns">
+<a href="tel:09132710701" class="btn-tel">📞 +55 (91) 3271-0701</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>3. Our Lady of Guadalupe Parish (Paróquia N. Sra. de Guadalupe)</h4>
+<p>Parish community offering daily Masses, catechesis, and social outreach • Conjunto Médici II / Rua da Marinha - Marambaia, Belém - PA.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>4. Saint Rita of Cascia Community &amp; Chapels</h4>
+<p>Catholic communities integrated into local housing complexes • Glebas I, II &amp; III - Marambaia, Belém - PA.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+</div>
+</details>
+
+<details>
+<summary><span>✝️ Evangelical Churches &amp; Congregations</span><span>▼</span></summary>
+<div class="lista">
+
+<div class="item">
+<h4>1. Assemblies of God (AD Marambaia Church)</h4>
+<p>Evangelical church with weekly services, Sunday School, and youth ministry • Av. Dalva, 132 - Marambaia, Belém - PA, ZIP 66615-850.</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591988440867" class="btn-zap">💬 +55 (91) 98844-0867</a>
+<a href="tel:09133520179" class="btn-tel">📞 +55 (91) 3352-0179</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>2. First Baptist Church of Marambaia (Primeira Igreja Batista)</h4>
+<p>Traditional Baptist congregation with Sunday and Wednesday services • Rua Nossa Sra. de Fátima, 371 - Marambaia, Belém - PA, ZIP 66615-140.</p>
+<div class="btns">
+<a href="tel:09133474695" class="btn-tel">📞 +55 (91) 3347-4695</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>3. Foursquare Gospel Church (Igreja do Evangelho Quadrangular)</h4>
+<p>Congregation with services, small groups, and community outreach • Rua da Mata, 904 - Marambaia, Belém - PA, ZIP 66615-420.</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591981604954" class="btn-zap">💬 +55 (91) 98160-4954</a>
+<a href="tel:091981604954" class="btn-tel">📞 Call</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>4. Seventh-day Adventist Church</h4>
+<p>Central temple next to the Adventist School with services and community projects • Av. Dalva, 16 - Marambaia, Belém - PA.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>5. Presbyterian Church of Marambaia (Igreja Presbiteriana)</h4>
+<p>Traditional Presbyterian congregation with weekly worship and Sunday school • Rua da Mata / Marambaia, Belém - PA.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>6. Evangelical Brethren Church (Igreja Evangélica dos Irmãos)</h4>
+<p>Christian congregation with Sunday and Wednesday services • Rua da Mata, 669 - Marambaia, Belém - PA, ZIP 66623-710.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+</div>
+</details>
+
+<details>
+<summary><span>🕊️ Spiritism &amp; African-Matrix Religions</span><span>▼</span></summary>
+<div class="lista">
+
+<div class="item">
+<h4>1. Centro Espírita "Allan Kardec" (CEAK)</h4>
+<p>Spiritist center • Rua Esperanto, 270 - Marambaia, Belém - PA, ZIP 66615-015.</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591981876299" class="btn-zap">💬 +55 (91) 98187-6299</a>
+<a href="tel:091981876299" class="btn-tel">📞 Call</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>2. Associação Beneficente Espírita Novo Tempo (ABENT)</h4>
+<p>Religious organization • Rua Capanema, 135 - Marambaia, Belém - PA, ZIP 66620-270.</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591991476905" class="btn-zap">💬 +55 (91) 99147-6905</a>
+<a href="tel:091991476905" class="btn-tel">📞 Call</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>3. Centro Espírita O Consolador</h4>
+<p>Spiritist center • Passagem Areia Branca, 56 - Marambaia, Belém - PA, ZIP 66623-550.</p>
+<div class="btns">
+<a href="whatsapp://send?phone=5591982525177" class="btn-zap">💬 +55 (91) 98252-5177</a>
+<a href="tel:091982525177" class="btn-tel">📞 Call</a>
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>4. Centro Espírita Celeiro de Luz</h4>
+<p>Spiritist center • Rodovia Augusto Montenegro, 512 - Marambaia, Belém - PA, ZIP 66623-590.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>5. Centro Espírita Caminhando Com Jesus</h4>
+<p>Religious institution • Passagem Jarbas Passarinho, 04 - Marambaia, Belém - PA, ZIP 66620-490.</p>
+<div class="btns">
+<a href="https://google.com" target="_blank" rel="noreferrer" class="btn-map">🗺️ Get Directions</a>
+</div>
+</div>
+
+<div class="item">
+<h4>6. Ilê Axé Opô Aganju</h4>
+<p>Umbanda &amp; Candomblé temple • Travessa Muaná, 86 - Marambaia, Belém - PA, ZIP 66620-410.</p>
+</div>
+
+<div class="item">
+<h4>7. Terreiro Cabocla Herondina e 7 Flechas</h4>
+<p>Umbanda &amp; Candomblé temple • Alameda São Francisco, 350 - Marambaia, Belém - PA, ZIP 66615-535.</p>
+</div>
+
+<div class="item">
+<h4>8. Terreiro de José Tupinambá e Cabocla Herondina</h4>
+<p>Umbanda &amp; Candomblé temple • Passagem Dalva, 1230 - Marambaia, Belém - PA, ZIP 66623-610.</p>
+</div>
+</div>
+</details>

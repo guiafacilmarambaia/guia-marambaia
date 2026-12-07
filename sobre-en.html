@@ -10,7 +10,7 @@
 body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
 .app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
 header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;margin-bottom:8px}
 .lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
 .h-body{display:flex;align-items:center;gap:10px}
 .back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
@@ -45,9 +45,8 @@ summary::-webkit-details-marker{display:none}
 .foto-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:4px;overflow:hidden}
 .foto-card img{width:100%;height:100px;object-fit:cover;border-radius:5px;display:block;cursor:zoom-in}
 .modal-zoom{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.96);z-index:99999;flex-direction:column}
-.zoom-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111;color:#fff}
-.zoom-bar span{font-size:.78rem;color:#cbd5e1}
-.zoom-bar button{background:#c62828;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer}
+.zoom-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111;color:#fff;font-size:.82rem}
+.zoom-bar button{background:#c62828;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:.9rem;font-weight:700;cursor:pointer}
 .zoom-area{flex-grow:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px}
 .zoom-area img{max-width:95%;max-height:85vh;border-radius:6px;transition:transform .15s ease-out;transform-origin:center;cursor:zoom-in}
 </style>
@@ -55,11 +54,21 @@ summary::-webkit-details-marker{display:none}
 <body>
 <div class="app">
 <header>
-<div class="top"><span id="rel-en">Wednesday, Nov. 25, 2026</span><a href="sobre.html" class="lang">Português 🇧🇷</a></div>
+<div class="top"><span id="rel-en"></span><a href="sobre.html" class="lang">Português 🇧🇷</a></div>
 <div class="h-body"><a href="index-en.html" class="back">⬅</a>
 <div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">About the Project</div></div>
 </div>
 </header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var meses=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+  document.getElementById('rel-en').innerText=dias[d.getDay()]+', '+meses[d.getMonth()]+' '+pad(d.getDate())+', '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+hora();setInterval(hora,1000);
+</script>
 <div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
 <main>
 
@@ -67,55 +76,57 @@ summary::-webkit-details-marker{display:none}
 <h3>🟢 Tribute to Milton Santos</h3>
 <div class="milton-box">
 <div class="milton-foto">
-<img src="milton-santos.jpg" alt="Milton Santos" onerror="tentarExt(this)" onclick="abrirFoto(this.src)">
+<img src="milton-santos.jpg" alt="Milton Santos" onclick="abrirFoto(this.src)">
 </div>
-<p>Inspired by the contributions of Brazilian geographer <strong>Milton Santos</strong>, who understands territory as a living space shaped by the social, cultural, economic, and environmental relationships of the community.</p>
+<p>Inspired by the contributions of Brazilian geographer <strong>Milton Santos</strong>, who understood territory as a living space built by the social, cultural, economic, and environmental relationships of the community.</p>
 </div>
 </div>
 
 <div class="card manga">
 <h3>🌍 Milton Santos' Thought: Living Territory & Citizenship</h3>
-<p>For Milton Santos, one of the world's foremost geographers, space is not merely a physical map of streets and buildings, but a <strong>"lived space"</strong> where people's history, work, and culture unfold every day.</p>
-<p>By mapping Marambaia with accessible technology, students put <strong>Territorial Literacy</strong> into practice: deeply understanding their own neighborhood to strengthen active citizenship and the right to the city.</p>
+<p>For Milton Santos, one of the greatest thinkers in world Geography, space is not merely a physical map of streets and buildings, but a <strong>"banal" and lived space</strong>, where people's history, work, and culture happen every day.</p>
+<p>By mapping Marambaia with accessible technology, students put the concept of <strong>Territorial Literacy</strong> into practice: deeply knowing their own neighborhood to strengthen citizenship and the right to the city.</p>
 </div>
 
 <div class="card azul">
-<h3>🎓 Educational & Community Initiative</h3>
+<h3>🎓 Educational and Community Initiative</h3>
 <p>The <strong>Marambaia Easy Guide</strong> is a mobile smartphone application developed by Middle School students at <strong>Escola Estadual de Ensino Fundamental e Médio Profª Hilda Vieira</strong>, under the guidance of teachers <strong>Odeny Cleidson da Silva Lima</strong> and <strong>Waldinei do Carmo de Souza</strong>.</p>
-<p>The app is the result of a pedagogical project carried out through the <strong>Territorial Literacy</strong> workshop. Built from student-led research, the guide brings together key information on the history, evolution, and characteristics of the Marambaia neighborhood, alongside public and private services, education, health, transport, culture, leisure, religiosity, commerce, gastronomy, environment, and other community resources.</p>
+<p>The app is the result of a pedagogical project carried out through the <strong>Territorial Literacy</strong> workshop. Created from student research, the guide brings together key information on the history, evolution, and characteristics of the Marambaia neighborhood, while providing data on public and private services, education, health, transportation, culture, leisure, religion, commerce, gastronomy, environment, and other community services.</p>
 </div>
 
 <div class="card">
-<h3>📘 Purpose of the App</h3>
-<p>More than a reference directory, the <strong>Marambaia Easy Guide Milton Santos</strong> is an educational and community tool designed to connect residents and visitors with the neighborhood's reality, promoting access to information, local identity, and civic engagement through digital technology.</p>
+<h3>📘 Project Objective</h3>
+<p>More than a directory app, the <strong>Marambaia Easy Guide Milton Santos</strong> is an educational and community tool designed to bring residents and visitors closer to the reality of the neighborhood, promoting access to information, appreciation of local identity, and citizenship through digital technology.</p>
 </div>
 
 <details class="box"><summary class="tit"><span>🎬 Videos</span><span>▼</span></summary><div class="inner">
-<a href="https://www.youtube.com/watch?v=PeCeFASzgCo" target="_blank" rel="noreferrer" class="yt-card">
-<img src="https://img.youtube.com/vi/PeCeFASzgCo/hqdefault.jpg" alt="Documentary Milton Santos" class="yt-thumb">
+<a href="https://www.youtube.com/results?search_query=Documentario+Milton+Santos" target="_blank" rel="noreferrer" class="yt-card">
+<img src="milton-santos.jpg" alt="Milton Santos Documentary" class="yt-thumb">
 <div class="yt-play">▶</div>
 <div class="yt-bar"><span>1. Documentary: Milton Santos</span><span style="color:#FFC107">Watch ↗</span></div>
 </a>
-<a href="https://www.youtube.com/watch?v=Nh28kVaR21M" target="_blank" rel="noreferrer" class="yt-card">
-<img src="https://img.youtube.com/vi/Nh28kVaR21M/hqdefault.jpg" alt="Doc - Territoriality (Milton Santos)" class="yt-thumb">
+<a href="https://www.youtube.com/results?search_query=Territorialidade+Milton+Santos" target="_blank" rel="noreferrer" class="yt-card">
+<img src="foto-projeto1.jpg" alt="Doc - Territoriality Milton Santos" class="yt-thumb">
 <div class="yt-play">▶</div>
 <div class="yt-bar"><span>2. Doc - Territoriality (Milton Santos)</span><span style="color:#FFC107">Watch ↗</span></div>
 </a>
 </div></details>
 
+
+
 <details class="box"><summary class="tit"><span>📸 Photos</span><span>▼</span></summary><div class="inner">
 <div class="gal-tit">Milton Santos</div>
 <div class="fotos-grid">
-<div class="foto-card"><img src="foto-projeto1.jpg" alt="Milton Santos 1" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
-<div class="foto-card"><img src="foto-projeto2.jpg" alt="Milton Santos 2" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto1.jpg" alt="Milton Santos 1" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto2.jpg" alt="Milton Santos 2" onclick="abrirFoto(this.src)"></div>
 </div>
 <div class="gal-tit">Territorial Literacy Workshop — Hilda Vieira</div>
 <div class="fotos-grid">
-<div class="foto-card"><img src="foto-projeto3.jpg" alt="Workshop 1" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
-<div class="foto-card"><img src="foto-projeto4.jpg" alt="Workshop 2" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
-<div class="foto-card"><img src="foto-projeto5.jpg" alt="Workshop 3" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
-<div class="foto-card"><img src="foto-projeto6.jpg" alt="Workshop 4" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
-<div class="foto-card"><img src="foto-projeto7.jpg" alt="Workshop 5" onerror="tentarExt(this)" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto3.jpg" alt="Workshop 1" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto4.jpg" alt="Workshop 2" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto5.jpg" alt="Workshop 3" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto6.jpg" alt="Workshop 4" onclick="abrirFoto(this.src)"></div>
+<div class="foto-card"><img src="foto-projeto7.jpg" alt="Workshop 5" onclick="abrirFoto(this.src)"></div>
 </div>
 </div></details>
 
@@ -123,4 +134,3 @@ summary::-webkit-details-marker{display:none}
 </div>
 
 <div id="modalZoom" class="modal-zoom" onclick="fecharFoto()">
-<div class="zoom-bar"><span>Click photo or pinch with fingers to zoom</span><button type="button" onclick="fecharFoto()">✕ Close</button></div>

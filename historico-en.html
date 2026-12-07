@@ -48,6 +48,17 @@ tr:nth-child(even){background:#f8f9fa}
 <body>
 <div class="app">
 <header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var meses=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+  var el=document.getElementById('rel-en')||document.getElementById('rel');
+  if(el){el.innerText=dias[d.getDay()]+', '+meses[d.getMonth()]+' '+pad(d.getDate())+', '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+}
+hora();setInterval(hora,1000);
+</script>
 <div class="top"><span id="rel-en">Wednesday, Nov. 25, 2026</span><a href="historico.html" class="lang">Português 🇧🇷</a></div>
 <div class="h-body"><a href="index-en.html" class="back">⬅</a>
 <div class="titles"><h1>Marambaia Easy Guide</h1><div class="sub">MILTON SANTOS</div><p>Everything about our neighborhood in one place</p><div class="cat">Marambaia Neighborhood History</div></div>

@@ -10,7 +10,7 @@
 body{background:var(--fundo);color:var(--texto);display:flex;justify-content:center}
 .app{width:100%;max-width:450px;min-height:100vh;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.1);display:flex;flex-direction:column;padding-bottom:25px}
 header{background:var(--verde);color:#fff;padding:12px 15px 15px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;margin-bottom:8px}
 .lang{background:var(--amarelo);padding:4px 10px;border-radius:4px;font-weight:700;font-size:.75rem;color:var(--texto);text-decoration:none}
 .h-body{display:flex;align-items:center;gap:10px}
 .back{background:var(--manga);width:34px;height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;flex-shrink:0}
@@ -45,8 +45,8 @@ summary::-webkit-details-marker{display:none}
 .foto-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:4px;overflow:hidden}
 .foto-card img{width:100%;height:100px;object-fit:cover;border-radius:5px;display:block;cursor:zoom-in}
 .modal-zoom{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.96);z-index:99999;flex-direction:column}
-.zoom-bar{display:flex;justify-content:flex-end;padding:12px 16px;background:#111}
-.zoom-bar button{background:#c62828;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer}
+.zoom-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111;color:#fff;font-size:.82rem}
+.zoom-bar button{background:#c62828;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:.9rem;font-weight:700;cursor:pointer}
 .zoom-area{flex-grow:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px}
 .zoom-area img{max-width:95%;max-height:85vh;border-radius:6px;transition:transform .15s ease-out;transform-origin:center;cursor:zoom-in}
 </style>
@@ -54,11 +54,21 @@ summary::-webkit-details-marker{display:none}
 <body>
 <div class="app">
 <header>
-<div class="top"><span id="rel">Quinta, 26 de nov. de 2026</span><a href="sobre-en.html" class="lang">English 🇺🇸</a></div>
+<div class="top"><span id="rel"></span><a href="sobre-en.html" class="lang">English 🇺🇸</a></div>
 <div class="h-body"><a href="index.html" class="back">⬅</a>
 <div class="titles"><h1>Guia Fácil Marambaia</h1><div class="sub">MILTON SANTOS</div><p>Tudo do nosso bairro em um só lugar</p><div class="cat">Sobre o Projeto</div></div>
 </div>
 </header>
+<script>
+function pad(n){return n<10?'0'+n:n}
+function hora(){
+  var d=new Date();
+  var dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var meses=['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+  document.getElementById('rel').innerText=dias[d.getDay()]+', '+pad(d.getDate())+' de '+meses[d.getMonth()]+' de '+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+hora();setInterval(hora,1000);
+</script>
 <div class="logo"><img src="logo-marambaia.png" alt="Logo"></div>
 <main>
 
@@ -89,18 +99,19 @@ summary::-webkit-details-marker{display:none}
 <p>Mais do que um aplicativo de consulta, o <strong>Guia Fácil Marambaia Milton Santos</strong> é uma ferramenta educativa e comunitária que busca aproximar moradores e visitantes da realidade do bairro, promovendo o acesso à informação, a valorização da identidade local e o fortalecimento da cidadania por meio da tecnologia digital.</p>
 </div>
 
-<details class="box"><summary class="tit"><span>🎬 Vídeos</span><span>▼</span></summary><div class="inner">
-<a href="https://youtube.com" target="_blank" rel="noreferrer" class="yt-card">
-<img src="https://ytimg.com" alt="Documentário Milton Santos" class="yt-thumb">
+<details class="box"><summary class="tit"><span>🎬 Videos</span><span>▼</span></summary><div class="inner">
+<a href="https://www.youtube.com/results?search_query=Documentario+Milton+Santos" target="_blank" rel="noreferrer" class="yt-card">
+<img src="milton-santos.jpg" alt="Documentário Milton Santos" class="yt-thumb">
 <div class="yt-play">▶</div>
-<div class="yt-bar"><span>1. Documentário: Milton Santos</span><span style="color:#FFC107">Assistir ↗</span></div>
+<div class="yt-bar"><span>1. Documentário: Milton Santos</span><span style="color:#FFC107">Assista ↗</span></div>
 </a>
-<a href="https://youtube.com" target="_blank" rel="noreferrer" class="yt-card">
-<img src="https://ytimg.com" alt="Doc - Territorialidade (Milton Santos)" class="yt-thumb">
+<a href="https://www.youtube.com/results?search_query=Territorialidade+Milton+Santos" target="_blank" rel="noreferrer" class="yt-card">
+<img src="foto-projeto1.jpg" alt="Doc - Territorialidade Milton Santos" class="yt-thumb">
 <div class="yt-play">▶</div>
-<div class="yt-bar"><span>2. Doc - Territorialidade (Milton Santos)</span><span style="color:#FFC107">Assistir ↗</span></div>
+<div class="yt-bar"><span>2. Doc - Territorialidade (Milton Santos)</span><span style="color:#FFC107">Assista ↗</span></div>
 </a>
 </div></details>
+
 
 <details class="box"><summary class="tit"><span>📸 Fotos</span><span>▼</span></summary><div class="inner">
 <div class="gal-tit">Milton Santos</div>
@@ -121,17 +132,3 @@ summary::-webkit-details-marker{display:none}
 </main>
 </div>
 
-<div id="modalZoom" class="modal-zoom" onclick="fecharFoto()">
-<div class="zoom-bar"><button type="button" onclick="fecharFoto()">✕ Fechar</button></div>
-<div class="zoom-area" id="zoomArea" onclick="event.stopPropagation()"><img id="zoomImg" src="" alt="Foto" onclick="alternarZoomClique()"></div>
-</div>
-
-<script>
-var zImg=document.getElementById('zoomImg'),escala=1.6;
-function abrirFoto(src){
-  escala=1.6;
-  zImg.src=src;
-  zImg.style.transform='scale('+escala+')';
-  document.getElementById('modalZoom').style.display='flex';
-}
-function fecharFoto(){
